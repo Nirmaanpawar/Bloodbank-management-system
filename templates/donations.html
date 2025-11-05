@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donations | Blood Donation Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="btn-back">← Back to Home</a>
+        <h1>Donation Records</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Donor</th>
+                    <th>Patient</th>
+                    <th>Blood Bank</th>
+                    <th>Date</th>
+                    <th>Units Collected</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in donations %}
+                <tr>
+                    <td data-label="Donor">{{ d.donor_name }}</td>
+                    <td data-label="Patient">{{ d.patient_name }}</td>
+                    <td data-label="Bank">{{ d.bank_name }}</td>
+                    <td data-label="Date">{{ d.donation_date }}</td>
+                    <td data-label="Units">{{ d.units_collected }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

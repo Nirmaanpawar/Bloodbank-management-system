@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donors | Blood Donation Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 34px;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin: 40px 0 15px;
+            border-left: 5px solid #e74c3c;
+            padding-left: 10px;
+            font-size: 24px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        .btn-back:hover { background: #c0392b; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #e74c3c;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+            transition: background 0.3s;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge.active { background: #27ae60; }
+        .badge.inactive { background: #c0392b; }
+
+        /* Achievement badges */
+        .achievements {
+            margin-top: 50px;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .achievement-card {
+            display: inline-block;
+            padding: 25px;
+            margin: 10px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 180px;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .achievement-card h3 {
+            margin: 10px 0;
+            color: #e74c3c;
+        }
+
+        .achievement-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .bronze { color: #cd7f32; }
+        .silver { color: silver; }
+        .gold { color: gold; }
+        .platinum { color: #e5e4e2; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 🚨 Floating SOS Button */
+        .sos-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, #ff0000, #b30000);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            animation: pulse 1.5s infinite;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .sos-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255,0,0,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🩸 Donor Information</h1>
+        <a href="/" class="btn-back">← Back to Home</a>
+
+        <h2>Registered Donors</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Donor Name</th>
+                    <th>Blood Group</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Last Donation</th>
+                    <th>Next Eligible</th>
+                    <th>Total Donations</th>
+                    <th>Achievement</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                    <tr>
+                        <td>{{ donor.donor_name }}</td>
+                        <td>{{ donor.blood_group }}</td>
+                        <td>{{ donor.contact_number }}</td>
+                        <td>{{ donor.email }}</td>
+                        <td>
+                            {% if donor.status == 'Active' %}
+                                <span class="badge active">Active</span>
+                            {% else %}
+                                <span class="badge inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ donor.last_donation_date }}</td>
+                        <td>{{ donor.next_eligible_date }}</td>
+                        <td>{{ donor.total_donations }}</td>
+                        <td>
+                            {% if donor.total_donations >= 20 %}
+                                <span class="achievement platinum">🏆 Platinum</span>
+                            {% elif donor.total_donations >= 10 %}
+                                <span class="achievement gold">🥇 Gold</span>
+                            {% elif donor.total_donations >= 5 %}
+                                <span class="achievement silver">🥈 Silver</span>
+                            {% elif donor.total_donations >= 3 %}
+                                <span class="achievement bronze">🥉 Bronze</span>
+                            {% else %}
+                                <span>—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="achievements">
+            <h2>🏅 Achievement Levels</h2>
+            <div class="achievement-card bronze">
+                <div class="achievement-icon">🥉</div>
+                <h3>Bronze Donor</h3>
+                <p>3+ Donations</p>
+            </div>
+            <div class="achievement-card silver">
+                <div class="achievement-icon">🥈</div>
+                <h3>Silver Donor</h3>
+                <p>5+ Donations</p>
+            </div>
+            <div class="achievement-card gold">
+                <div class="achievement-icon">🥇</div>
+                <h3>Gold Donor</h3>
+                <p>10+ Donations</p>
+            </div>
+            <div class="achievement-card platinum">
+                <div class="achievement-icon">🏆</div>
+                <h3>Platinum Donor</h3>
+                <p>20+ Donations</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🚨 Floating Emergency SOS Button -->
+    <a href="/emergency" class="sos-button">🚨 Emergency SOS</a>
+</body>
+</html>

@@ -1,0 +1,191 @@
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+h1 {
+    text-align: center;
+    color: #e74c3c;
+    margin-bottom: 35px;
+    font-size: 34px;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    color: #2c3e50;
+    margin: 25px 0 10px;
+    border-left: 5px solid #e74c3c;
+    padding-left: 10px;
+}
+
+/* ===== TABLES ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+thead {
+    background: #e74c3c;
+    color: white;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f9f9f9;
+    transition: background 0.3s;
+}
+
+/* ===== BADGES / ACHIEVEMENTS ===== */
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.badge.active { background: #27ae60; }
+.badge.inactive { background: #c0392b; }
+
+.achievement {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    margin-right: 5px;
+}
+
+.achievement.bronze { background: #cd7f32; color: white; }
+.achievement.silver { background: silver; color: #333; }
+.achievement.gold { background: gold; color: #333; }
+.achievement.platinum { background: #e5e4e2; color: #333; }
+
+/* ===== BUTTONS ===== */
+.btn-back {
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.btn-back:hover {
+    background: #c0392b;
+}
+
+/* ===== SECTION DIVIDERS ===== */
+.section-divider {
+    height: 2px;
+    background: #eee;
+    margin: 40px 0;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    th {
+        background: #e74c3c;
+        color: white;
+        padding: 10px;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        position: relative;
+        padding-left: 50%;
+    }
+
+    td::before {
+        position: absolute;
+        left: 10px;
+        font-weight: bold;
+        color: #555;
+        content: attr(data-label);
+    }
+}
+
+/* ===== BLOOD FACTS SECTION ===== */
+.facts-section {
+    background: linear-gradient(135deg, #fff5f5, #ffeaea);
+    padding: 60px 20px;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.facts-section h2 {
+    color: #e74c3c;
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.fact-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border-top: 5px solid #e74c3c;
+}
+
+.fact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.fact-card h3 {
+    color: #e74c3c;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.fact-card p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 15px;
+}

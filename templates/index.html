@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Management System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: #2d3748;
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a { color: #ffd700; text-decoration: none; margin-left: 20px; }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+
+        .logo {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+        }
+
+        .title-group h1 { color: #e74c3c; font-size: 28px; font-weight: bold; }
+        .title-group p { color: #555; font-size: 14px; }
+
+        nav { display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a {
+            color: #2c3e50; text-decoration: none; padding: 8px 16px;
+            border-radius: 5px; transition: all 0.3s; font-weight: 500;
+        }
+        nav a:hover { background: #e74c3c; color: white; }
+
+        .hero {
+            background: linear-gradient(rgba(231,76,60,0.9), rgba(192,57,43,0.9));
+            color: white; text-align: center; padding: 60px 20px;
+        }
+        .hero h2 {
+            font-size: 42px; margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero p { font-size: 18px; margin-bottom: 30px; opacity: 0.95; }
+
+        .main-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+        .services-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white; padding: 30px; border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s; cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-left: 4px solid #e74c3c;
+        }
+        .service-icon { font-size: 42px; margin-bottom: 15px; }
+        .service-card h3 { color: #2c3e50; margin-bottom: 10px; font-size: 20px; }
+        .service-card p { color: #666; line-height: 1.6; font-size: 14px; }
+
+        /* ===== BLOOD FACTS SECTION ===== */
+        .facts-section {
+            background: linear-gradient(135deg, #fff5f5, #ffeaea);
+            padding: 60px 20px; text-align: center;
+        }
+        .facts-header h2 {
+            color: #e74c3c; font-size: 32px; margin-bottom: 10px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .facts-subtitle { color: #555; font-size: 16px; margin-bottom: 30px; }
+
+        .facts-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px; max-width: 1100px; margin: 0 auto;
+        }
+        .fact-card {
+            background: white; border-radius: 14px; padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #e74c3c; transition: all 0.3s;
+        }
+        .fact-card:hover { transform: translateY(-6px); }
+        .fact-card h3 { color: #e74c3c; margin-bottom: 10px; font-size: 20px; }
+        .fact-card p { color: #555; font-size: 15px; line-height: 1.6; }
+
+        /* ===== NEXT DONATION SECTION ===== */
+        .donation-summary {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white; padding: 60px 20px; text-align: center;
+        }
+        .donation-summary h2 { font-size: 32px; margin-bottom: 15px; }
+        .donation-summary p { font-size: 18px; margin-bottom: 40px; }
+        .donation-table {
+            max-width: 1000px; margin: 0 auto; background: white; color: #333;
+            border-radius: 12px; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 12px 10px; text-align: center; border-bottom: 1px solid #ddd;
+        }
+        th { background: #e74c3c; color: white; }
+        tr:hover { background: #fff2f2; }
+
+        .message {
+            background: #ffeaea; padding: 12px; border-radius: 8px;
+            color: #b33939; font-style: italic; font-size: 14px;
+        }
+
+        footer {
+            background: #2c3e50; color: white; padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+        .footer-bottom { text-align: center; border-top: 1px solid #444; padding-top: 20px; color: #bbb; }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div>Ministry of Health & Family Welfare | Government of India</div>
+            <div>
+                <a href="#help">Help</a>
+                <a href="#contact">Contact</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🩸</div>
+                <div class="title-group">
+                    <h1>Blood Donation Management System</h1>
+                    <p>Connecting Donors, Patients, and Blood Banks</p>
+                </div>
+            </div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/donors">Donors</a>
+                <a href="/patients">Patients</a>
+                <a href="/donations">Donations</a>
+                <a href="/donation_summary">Next Donation</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Save Lives. Be a Hero. Donate Blood.</h2>
+        <p>Find blood banks, donors, and donation opportunities near you.</p>
+    </section>
+
+    <main class="main-container">
+        <div class="services-section">
+            <div class="service-card" onclick="window.location.href='/donors'">
+                <div class="service-icon">🧍</div>
+                <h3>Donor Services</h3>
+                <p>Register as a donor, check eligibility, and schedule your donation.</p>
+            </div>
+            <div class="service-card" onclick="window.location.href='/patients'">
+                <div class="service-icon">🏥</div>
+                <h3>Patient Services</h3>
+                <p>Request blood, check availability, and connect with nearby banks.</p>
+            </div>
+            <div class="service-card" onclick="window.location.href='/donations'">
+                <div class="service-icon">💉</div>
+                <h3>Donation Records</h3>
+                <p>Track your donation history and achievements.</p>
+            </div>
+            <div class="service-card" onclick="window.location.href='/donation_summary'">
+                <div class="service-icon">📅</div>
+                <h3>Next Donation Dates</h3>
+                <p>See when you can donate again and celebrate the lives you've saved.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ❤️ Emotionally engaging section -->
+    <section class="donation-summary">
+        <h2>❤️ Every Drop Counts</h2>
+        <p>Your compassion keeps hearts beating. Each donation saves up to 3 lives.</p>
+
+        <div class="donation-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Donor Name</th>
+                        <th>Blood Group</th>
+                        <th>Next Eligible Date</th>
+                        <th>Total Donations</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donor in donors %}
+                    <tr>
+                        <td>{{ donor.donor_name }}</td>
+                        <td>{{ donor.blood_group }}</td>
+                        <td>{{ donor.next_eligible_date }}</td>
+                        <td>{{ donor.total_donations }}</td>
+                        <td class="message">Your blood has saved {{ donor.total_donations }} life{% if donor.total_donations > 1 %}s{% endif %}! 💖</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 🩸 Blood Donation Facts Section -->
+    <section class="facts-section">
+        <div class="facts-header">
+            <h2>🩸 Did You Know?</h2>
+            <p class="facts-subtitle">Amazing facts about blood donation that will inspire you</p>
+        </div>
+        <div class="facts-grid">
+            <div class="fact-card"><h3>💉 Every 2 Seconds</h3><p>Someone in the world needs blood.</p></div>
+            <div class="fact-card"><h3>🩸 One Donation Saves 3 Lives</h3><p>A single blood donation can save 3 people.</p></div>
+            <div class="fact-card"><h3>❤️ 10 Minutes Can Save a Life</h3><p>It takes less than 10 minutes to become a hero.</p></div>
+            <div class="fact-card"><h3>🏥 Blood Can't Be Manufactured</h3><p>It can only come from donors like you.</p></div>
+            <div class="fact-card"><h3>🧬 8 Blood Groups</h3><p>O+ is the most common, AB− the rarest.</p></div>
+            <div class="fact-card"><h3>⚡ Youth Power</h3><p>Over 60% of blood donors are under 25.</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>❤️ Made with care by Nirmaan & Nikhil | © 2025 Blood Donation Management System</p>
+        </div>
+    </footer>
+
+</body>
+</html>

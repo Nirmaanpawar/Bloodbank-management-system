@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Donation & Saved Lives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffcccc, #ffeaea);
+            font-family: 'Segoe UI', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        p.subtitle {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #e74c3c;
+            color: white;
+        }
+
+        tr:hover {
+            background: #fff3f3;
+        }
+
+        .message {
+            color: #b33939;
+            font-style: italic;
+            background: #ffeaea;
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❤️ Next Donation & Saved Lives</h1>
+        <p class="subtitle">Every drop you give brings hope, healing, and another chance at life.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Donor Name</th>
+                    <th>Blood Group</th>
+                    <th>Next Eligible Date</th>
+                    <th>Total Donations</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                <tr>
+                    <td>{{ donor.donor_name }}</td>
+                    <td>{{ donor.blood_group }}</td>
+                    <td>{{ donor.next_eligible_date }}</td>
+                    <td>{{ donor.total_donations }}</td>
+                    <td class="message">
+                        Your kindness has saved {{ donor.total_donations }} life{% if donor.total_donations > 1 %}s{% endif %}! 💖
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn-back">⬅ Back to Home</a>
+    </div>
+</body>
+</html>
